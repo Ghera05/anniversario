@@ -92,7 +92,7 @@ background:radial-gradient(ellipse 550px 320px at 15% 8%,#ffb34722,transparent 6
 </div>
 </div>
 <main>
-<span class="pin">2.2<em>Round 2 ♥</em></span>
+<span class="pin">2.2</span>
 <h1>Choose Your Menu<br><span style="font-size:1.5rem;letter-spacing:.4em">🥂🌹</span></h1>
 <p>Something different, I know it's not perfect but I hope you like it 🥵</p>
 <p>Pick one item per course, gorda ♥</p>
@@ -113,7 +113,7 @@ $("invia").onclick=async()=>{
 const b=$("invia"),e=$("esito"),[a,p,o]=scelte().map(x=>x[1]),d={antipasto:a,pasto:p,dolce:o,quando:"Monday, December 21 (anniversary)"};
 b.disabled=true;e.textContent="Sending…";
 try{const r=await fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
-if(!r.ok)throw 0;document.querySelector("main").innerHTML='<span class="pin">2.2<em>Round 2 ♥</em></span><div class="fin"><h1>Keep the 21st free 😉</h1><p class="nota">Now u can close :)</p></div>'}
+if(!r.ok)throw 0;document.querySelector("main").innerHTML='<span class="pin">2.2</span><div class="fin"><h1>Keep the 21st free 😉</h1><p class="nota">Now u can close :)</p></div>'}
 catch{e.textContent="Something went wrong, try again 🥺";b.disabled=false}};
 document.addEventListener("input",e=>{if(e.target.type==="text")e.target.parentNode.querySelector("[type=radio]").checked=true});
 const emoji=["🌹","💋","🕯️","🥂","✨","🖤"];
