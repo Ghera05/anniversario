@@ -69,7 +69,7 @@ $("invia").onclick=async()=>{
 const b=$("invia"),e=$("esito"),[a,p,o]=scelte().map(x=>x[1]),d={antipasto:a,pasto:p,dolce:o,quando:"Monday, December 21 (anniversary)"};
 b.disabled=true;e.textContent="Sending…";
 try{const r=await fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
-if(!r.ok)throw 0;e.textContent="Order received! See you on the 21st 🕯️💕";b.textContent="Sent ✓"}
+if(!r.ok)throw 0;e.textContent="Keep the 21st free 😉";b.textContent="Sent ✓"}
 catch{e.textContent="Something went wrong, try again 🥺";b.disabled=false}};
 document.addEventListener("input",e=>{if(e.target.type==="text")e.target.parentNode.querySelector("[type=radio]").checked=true});
 const emoji=["🌹","💋","🕯️","🥂","✨","🖤"];
