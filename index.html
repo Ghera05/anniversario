@@ -35,6 +35,7 @@ small{display:block;margin-left:28px;color:#b38a84}
 input[type=text]{width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:16px;padding:9px;border:1px solid #e3b87344;border-radius:8px;background:#180710;color:#e9d2cf}
 .b{display:block;font-family:inherit;width:100%;box-sizing:border-box;margin-top:20px;padding:16px;border:1px solid #e3b873;border-radius:40px;background:linear-gradient(135deg,#e2334f,#5c1530);color:#ffe9d2;font:600 21px 'Cormorant Garamond',serif;letter-spacing:.05em;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 8px 26px #e2334f55}
 .b:disabled{opacity:.6;cursor:default}
+.fin{min-height:46vh;display:flex;flex-direction:column;justify-content:center;animation:fi .8s ease both}.fin h1{margin:30px 0 14px}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
 .nota{font-size:.88rem;color:#b38a84;font-style:italic}
 .pin{position:absolute;top:-40px;right:8px;background:linear-gradient(160deg,#ffdf91,#e3b873 55%,#c98f3a);color:#3a0516;font:900 3.2rem/1 'Cinzel Decorative','Cormorant Garamond',serif;padding:12px 26px 8px;border-radius:10px;text-align:center;transform:rotate(7deg);box-shadow:0 3px 0 #a3701f,0 12px 24px #0009,0 0 36px #ff6a3d88;z-index:2;letter-spacing:.02em;animation:bat 1.7s ease-in-out infinite}
 .pin em{display:block;margin-top:6px;font:700 .8rem Quicksand,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7a1230}
@@ -69,7 +70,7 @@ $("invia").onclick=async()=>{
 const b=$("invia"),e=$("esito"),[a,p,o]=scelte().map(x=>x[1]),d={antipasto:a,pasto:p,dolce:o,quando:"Monday, December 21 (anniversary)"};
 b.disabled=true;e.textContent="Sending…";
 try{const r=await fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
-if(!r.ok)throw 0;e.textContent="Keep the 21st free 😉";b.textContent="Sent ✓"}
+if(!r.ok)throw 0;document.querySelector("main").innerHTML='<span class="pin">2.2<em>Round 2 ♥</em></span><div class="fin"><h1>Keep the 21st free 😉</h1><p class="nota">Now u can close :)</p></div>'}
 catch{e.textContent="Something went wrong, try again 🥺";b.disabled=false}};
 document.addEventListener("input",e=>{if(e.target.type==="text")e.target.parentNode.querySelector("[type=radio]").checked=true});
 const emoji=["🌹","💋","🕯️","🥂","✨","🖤"];
