@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Menu a scelta</title>
+<title>Choose Your Menu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel+Decorative:wght@700;900&family=Quicksand:wght@500;600;700&display=swap">
 <style>
@@ -35,28 +35,28 @@ input[type=text]{width:100%;box-sizing:border-box;margin-top:6px;font:inherit;fo
 <body>
 <main>
 <span class="pin">2.2</span>
-<h1>Menu a scelta<br><span style="font-size:1.5rem;letter-spacing:.4em">🥂🌹</span></h1>
-<p>Un qualcosa di diverso, so che non è perfetto ma spero ti piaccia 🥵</p>
-<p>Scegli una voce per portata, gorda ♥</p>
+<h1>Choose Your Menu<br><span style="font-size:1.5rem;letter-spacing:.4em">🥂🌹</span></h1>
+<p>Something different, I know it's not perfect but I hope you like it 🥵</p>
+<p>Pick one item per course, gorda ♥</p>
 <div id="menu"></div>
-<button class="b" id="invia" type="button">Invia 💌🐾</button>
-<p class="nota" id="esito" role="status">Il tuo ordine mi arriva subito.</p>
+<button class="b" id="invia" type="button">Send 💌🐾</button>
+<p class="nota" id="esito" role="status">Your order reaches me right away.</p>
 </main>
 <script>
 const M=[
-["Antipasto 🐱",[["Quanto ci conosciamo?","Domande sui nostri 2 anni (round 2!)"],["Skribbl.io","Disegna e indovina"],["It Takes Two","Se non va: We Were Here o i giochi di Plato"],["Origami","Stesso tutorial, vediamo chi è più bravo"]]],
-["Il pasto 🐼",[["Aglio, olio e peperoncino","Semplice e nostra"],["Carbonara in diretta","La cuciniamo insieme"],["Pizza","Fatta in casa o d'asporto"],["Svuota-frigo","A sorpresa, con voto al piatto"]]],
-["Dolce 🍰",[["Film in contemporanea","Play nello stesso istante"],["Giro del mondo","Passeggiata su Street View"],["Playlist a due","Una canzone a testa"]]]];
+["Starter 🐱",["How well do we know each other?","Skribbl.io","It Takes Two","Origami"]],
+["The Meal 🐼",["Garlic, oil and chili pasta","Live carbonara","Pizza","Fridge clean-out"]],
+["Dessert 🍰",["Movie in sync","Around the world on Street View","Playlist for two"]]];
 const $=i=>document.getElementById(i);
-M.forEach(([t,v],i)=>$("menu").insertAdjacentHTML("beforeend",`<h2>${t}</h2>`+v.map(([n,d])=>`<label><input type="radio" name="p${i}" value="${n}"> ${n}<small>${d}</small></label>`).join("")+`<label><input type="radio" name="p${i}" value="*"> A tuo piacimento ✍️🐾<input type="text" id="t${i}" placeholder="Scrivi quello che vuoi" aria-label="A tuo piacimento, ${t}"></label>`));
+M.forEach(([t,v],i)=>$("menu").insertAdjacentHTML("beforeend",`<h2>${t}</h2>`+v.map(n=>`<label><input type="radio" name="p${i}" value="${n}"> ${n}</label>`).join("")+`<label><input type="radio" name="p${i}" value="*"> Your choice ✍️🐾<input type="text" id="t${i}" placeholder="Write whatever you want" aria-label="Your choice, ${t}"></label>`));
 const FORMSPREE_ID="xwlbqgwz";
-function scelte(){return M.map(([t],i)=>{const v=document.querySelector(`input[name=p${i}]:checked`)?.value;return [t.replace(/\s*\p{Emoji}\s*$/u,""),v==="*"?$("t"+i).value.trim()||"a mio piacimento":v||"scegli tu"]})}
+function scelte(){return M.map(([t],i)=>{const v=document.querySelector(`input[name=p${i}]:checked`)?.value;return [t.replace(/\s*\p{Emoji}\s*$/u,""),v==="*"?$("t"+i).value.trim()||"whatever I like":v||"you choose"]})}
 $("invia").onclick=async()=>{
-const b=$("invia"),e=$("esito"),[a,p,o]=scelte().map(x=>x[1]),d={antipasto:a,pasto:p,dolce:o,quando:"lunedì 21 dicembre (anniversario)"};
-b.disabled=true;e.textContent="Invio in corso…";
+const b=$("invia"),e=$("esito"),[a,p,o]=scelte().map(x=>x[1]),d={antipasto:a,pasto:p,dolce:o,quando:"Monday, December 21 (anniversary)"};
+b.disabled=true;e.textContent="Sending…";
 try{const r=await fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
-if(!r.ok)throw 0;e.textContent="Ordine ricevuto! Ci vediamo il 21 🕯️💕";b.textContent="Inviato ✓"}
-catch{e.textContent="Qualcosa è andato storto, riprova 🥺";b.disabled=false}};
+if(!r.ok)throw 0;e.textContent="Order received! See you on the 21st 🕯️💕";b.textContent="Sent ✓"}
+catch{e.textContent="Something went wrong, try again 🥺";b.disabled=false}};
 document.addEventListener("input",e=>{if(e.target.type==="text")e.target.parentNode.querySelector("[type=radio]").checked=true});
 const emoji=["🌹","💋","🕯️","🥂","✨","🖤"];
 for(let i=0;i<16;i++)document.body.insertAdjacentHTML("beforeend",`<span class="f" style="left:${i*6+2}%;animation-duration:${9+i*3%8}s;animation-delay:-${i*2%11}s">${emoji[i%emoji.length]}</span>`);
