@@ -44,8 +44,8 @@ input[type=text]{width:100%;box-sizing:border-box;margin-top:6px;font:inherit;fo
 </main>
 <script>
 const M=[
-["Starter 🐱",["How well do we know each other?","Skribbl.io","It Takes Two","Origami"]],
-["The Meal 🐼",["Garlic, oil and chili pasta","Live carbonara","Pizza","Fridge clean-out"]],
+["Starter 🍸",["How well do we know each other?","Skribbl.io","It Takes Two","Origami"]],
+["The Meal 🍷",["Garlic, oil and chili pasta","Live carbonara","Pizza","Fridge clean-out"]],
 ["Dessert 🍰",["Movie in sync","Around the world on Street View","Playlist for two"]]];
 const $=i=>document.getElementById(i);
 M.forEach(([t,v],i)=>$("menu").insertAdjacentHTML("beforeend",`<h2>${t}</h2>`+v.map(n=>`<label><input type="radio" name="p${i}" value="${n}"> ${n}</label>`).join("")+`<label><input type="radio" name="p${i}" value="*"> Your choice ✍️🐾<input type="text" id="t${i}" placeholder="Write whatever you want" aria-label="Your choice, ${t}"></label>`));
