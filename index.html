@@ -49,7 +49,7 @@ const M=[
 ["Dolce 🍰",[["Film in contemporanea","Play nello stesso istante"],["Giro del mondo","Passeggiata su Street View"],["Playlist a due","Una canzone a testa"]]]];
 const $=i=>document.getElementById(i);
 M.forEach(([t,v],i)=>$("menu").insertAdjacentHTML("beforeend",`<h2>${t}</h2>`+v.map(([n,d])=>`<label><input type="radio" name="p${i}" value="${n}"> ${n}<small>${d}</small></label>`).join("")+`<label><input type="radio" name="p${i}" value="*"> A tuo piacimento ✍️🐾<input type="text" id="t${i}" placeholder="Scrivi quello che vuoi" aria-label="A tuo piacimento, ${t}"></label>`));
-const FORMSPREE_ID="INSERISCI_ID_FORMSPREE";
+const FORMSPREE_ID="xwlbqgwz";
 function scelte(){return M.map(([t],i)=>{const v=document.querySelector(`input[name=p${i}]:checked`)?.value;return [t.replace(/\s*\p{Emoji}\s*$/u,""),v==="*"?$("t"+i).value.trim()||"a mio piacimento":v||"scegli tu"]})}
 $("invia").onclick=async()=>{
 const b=$("invia"),e=$("esito"),[a,p,o]=scelte().map(x=>x[1]),d={antipasto:a,pasto:p,dolce:o,quando:"lunedì 21 dicembre (anniversario)"};
