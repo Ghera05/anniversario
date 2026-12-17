@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il nostro menù</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+body{margin:0;padding:34px 14px 24px;min-height:100vh;background:
+radial-gradient(ellipse 550px 320px at 15% 8%,#ffb34722,transparent 60%),
+radial-gradient(ellipse 550px 320px at 90% 90%,#8c0f2a33,transparent 60%),
+radial-gradient(ellipse at top,#3a0516,#0d0308 80%);
+color:#e9d2cf;font:18px/1.45 Quicksand,sans-serif}
+main{position:relative;z-index:1;max-width:520px;margin:auto;background:linear-gradient(175deg,#1c0510,#0d0308);padding:34px 24px;border-radius:16px;box-shadow:0 0 0 1px #e3b87355,0 0 0 7px #0d0308,0 0 0 9px #8c0f2a,0 0 60px 6px #ff6a3d33,0 25px 70px #000c;overflow:visible}
+h1,h2{text-align:center;font-family:'Cormorant Garamond',serif;font-weight:600;color:#e3b873;letter-spacing:.03em}
+h1{font-size:2.8rem;margin:36px 0 0;line-height:1.15;font-style:italic;text-shadow:0 0 18px #ff6a3d55}h2{font-size:1.75rem;margin:30px 0 6px;color:#e2334f}
+h2::after{content:"";display:block;width:60px;height:1px;background:#e3b87377;margin:8px auto 0}
+.badge{display:block;text-align:center;font-family:Quicksand,sans-serif;font-weight:700;font-size:.95rem;color:#1c0510;background:#e3b873;border-radius:30px;padding:6px 14px;max-width:fit-content;margin:10px auto}
+p{text-align:center;margin:8px 0;color:#c9a3a0}
+label{display:block;border:1.5px solid #e3b87344;border-radius:10px;padding:12px 14px;margin:9px 0;cursor:pointer;background:#2a0a16;transition:.15s}
+label:has(:checked){background:#4a0f20;border-color:#e3b873;box-shadow:0 3px 18px #e2334f55}
+label>input[type=radio]{accent-color:#e3b873}
+label{color:#e9d2cf}
+small{display:block;margin-left:28px;color:#b38a84}
+input[type=text]{width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:16px;padding:9px;border:1px solid #e3b87344;border-radius:8px;background:#180710;color:#e9d2cf}
+.b{display:block;font-family:inherit;width:100%;box-sizing:border-box;margin-top:20px;padding:16px;border:1px solid #e3b873;border-radius:40px;background:linear-gradient(135deg,#e2334f,#5c1530);color:#ffe9d2;font:600 21px 'Cormorant Garamond',serif;letter-spacing:.05em;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 8px 26px #e2334f55}
+.b:disabled{opacity:.6;cursor:default}
+.nota{font-size:.88rem;color:#b38a84;font-style:italic}
+.pin{position:absolute;top:-22px;right:16px;background:linear-gradient(160deg,#ffdf91,#e3b873);color:#3a0516;font:800 1.6rem 'Cormorant Garamond',serif;padding:8px 22px;border-radius:6px;transform:rotate(6deg);box-shadow:0 2px 0 #a3701f,0 10px 20px #0008,0 0 28px #ff6a3d66;z-index:2;letter-spacing:.04em}
+.f{position:fixed;bottom:-40px;opacity:.55;animation:su linear infinite;pointer-events:none;font-size:22px}
+@keyframes su{to{transform:translateY(-115vh) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.f{display:none}}
+</style>
+</head>
+<body>
+<main>
+<span class="pin">2.2</span>
+<h1>Il nostro menù 🥂🌹</h1>
+<p>Luci basse, candele accese, un bicchiere di vino.<br>Stasera il tavolo è per due, anche a distanza 🕯️</p>
+<p>Scegli una voce per portata, amore mio ♥</p>
+<div id="menu"></div>
+<button class="b" id="invia" type="button">Invia 💌🐾</button>
+<p class="nota" id="esito" role="status">Il tuo ordine mi arriva subito.</p>
+</main>
+<script>
+const M=[
+["Antipasto 🐱",[["Quanto ci conosciamo?","Domande sui nostri 2 anni (round 2!)"],["Skribbl.io","Disegna e indovina"],["It Takes Two","Se non va: We Were Here o i giochi di Plato"],["Origami","Stesso tutorial, vediamo chi è più bravo"]]],
+["Il pasto 🐼",[["Aglio, olio e peperoncino","Semplice e nostra"],["Carbonara in diretta","La cuciniamo insieme"],["Pizza","Fatta in casa o d'asporto"],["Svuota-frigo","A sorpresa, con voto al piatto"]]],
+["Dolce 🍰",[["Film in contemporanea","Play nello stesso istante"],["Giro del mondo","Passeggiata su Street View"],["Playlist a due","Una canzone a testa"]]]];
+const $=i=>document.getElementById(i);
+M.forEach(([t,v],i)=>$("menu").insertAdjacentHTML("beforeend",`<h2>${t}</h2>`+v.map(([n,d])=>`<label><input type="radio" name="p${i}" value="${n}"> ${n}<small>${d}</small></label>`).join("")+`<label><input type="radio" name="p${i}" value="*"> A tuo piacimento ✍️🐾<input type="text" id="t${i}" placeholder="Scrivi quello che vuoi" aria-label="A tuo piacimento, ${t}"></label>`));
+const FORMSPREE_ID="INSERISCI_ID_FORMSPREE";
+function scelte(){return M.map(([t],i)=>{const v=document.querySelector(`input[name=p${i}]:checked`)?.value;return [t.replace(/\s*\p{Emoji}\s*$/u,""),v==="*"?$("t"+i).value.trim()||"a mio piacimento":v||"scegli tu"]})}
+$("invia").onclick=async()=>{
+const b=$("invia"),e=$("esito"),[a,p,o]=scelte().map(x=>x[1]),d={antipasto:a,pasto:p,dolce:o,quando:"lunedì 21 dicembre (anniversario)"};
+b.disabled=true;e.textContent="Invio in corso…";
+try{const r=await fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+if(!r.ok)throw 0;e.textContent="Ordine ricevuto! Ci vediamo il 21 🕯️💕";b.textContent="Inviato ✓"}
+catch{e.textContent="Qualcosa è andato storto, riprova 🥺";b.disabled=false}};
+document.addEventListener("input",e=>{if(e.target.type==="text")e.target.parentNode.querySelector("[type=radio]").checked=true});
+const emoji=["🌹","💋","🕯️","🥂","✨","🖤"];
+for(let i=0;i<16;i++)document.body.insertAdjacentHTML("beforeend",`<span class="f" style="left:${i*6+2}%;animation-duration:${9+i*3%8}s;animation-delay:-${i*2%11}s">${emoji[i%emoji.length]}</span>`);
+</script>
+</body>
+</html>
