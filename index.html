@@ -103,8 +103,8 @@ background:radial-gradient(ellipse 550px 320px at 15% 8%,#ffb34722,transparent 6
 <script>
 const M=[
 ["Starter 🍸",["How well do we know each other?","Skribbl.io","It Takes Two","Origami"]],
-["The Meal 🍷",["Garlic, oil and chili pasta","Live carbonara","Pizza","Fridge clean-out"]],
-["Dessert 🍰",["Movie in sync","Around the world on Street View","Playlist for two"]]];
+["The Meal 🍷",["Garlic & oil pasta","Pizza","Sandwich","Tuna pasta","Omelette","Cheesy quesadillas"]],
+["Dessert 🍰",["Movie in sync","Organise a trip","Playlist for two","Would you rather"]]];
 const $=i=>document.getElementById(i);
 M.forEach(([t,v],i)=>$("menu").insertAdjacentHTML("beforeend",`<h2>${t}</h2>`+v.map(n=>`<label><input type="radio" name="p${i}" value="${n}"> ${n}</label>`).join("")+`<label><input type="radio" name="p${i}" value="*"> Your choice ✍️🐾<input type="text" id="t${i}" placeholder="Write whatever you want" aria-label="Your choice, ${t}"></label>`));
 const FORMSPREE_ID="xwlbqgwz";
